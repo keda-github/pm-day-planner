@@ -1,0 +1,58 @@
+# Configuration for Planner Tool
+
+## LLM Provider Setup
+
+The planner tool supports two LLM providers:
+1. OpenAI (default, recommended for better parsing)
+2. Groq (faster, but may have parsing issues)
+
+## Setup Instructions
+
+### Using OpenAI (Recommended):
+
+1. Get your OpenAI API key from: https://platform.openai.com/api-keys
+
+2. Set environment variables:
+   export LLM_PROVIDER=openai
+   export OPENAI_API_KEY=your-openai-api-key-here
+
+3. Run the planner:
+   node index.js in
+
+### Using Groq (Alternative):
+
+1. Get your Groq API key from: https://console.groq.com/keys
+
+2. Set environment variables:
+   export LLM_PROVIDER=groq
+   export GROQ_API_KEY=your-groq-api-key-here
+
+3. Run the planner:
+   node index.js in
+
+## Quick Start (OpenAI):
+
+# On macOS/Linux:
+export LLM_PROVIDER=openai
+export OPENAI_API_KEY=sk-xxx...
+node index.js in
+
+# On Windows:
+set LLM_PROVIDER=openai
+set OPENAI_API_KEY=sk-xxx...
+node index.js in
+
+## Default Behavior
+
+- If no LLM_PROVIDER is set, it defaults to 'openai'
+- OpenAI uses 'gpt-4o' model (latest and most capable)
+- Groq uses 'llama-3.1-8b-instant' model
+
+## Important Note
+
+Groq and OpenAI are separate providers:
+- Groq: Provides access to Llama and other open-source models
+- OpenAI: Provides access to GPT models (GPT-4o, GPT-4, etc.)
+
+Groq CANNOT run OpenAI models, and vice versa. Choose the provider based on which API key you have.
+
